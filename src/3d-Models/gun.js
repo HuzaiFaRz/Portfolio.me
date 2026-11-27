@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-import gunModel from "/public/gun.glb";
+import gunModel from "/gun.glb";
 
 import { GLTFLoader } from "three/examples/jsm/Addons.js";
 
@@ -26,26 +26,34 @@ scene.add(lightBL);
 const loader = new GLTFLoader();
 let modelContainer = new THREE.Group();
 
-loader.load(gunModel, (gltf) => {
-  const model = gltf.scene;
-  const box = new THREE.Box3().setFromObject(model);
-  const center = box.getCenter(new THREE.Vector3());
-  model.position.x -= center.x;
-  model.position.z -= center.z;
-  model.position.y -= center.y;
-  model.rotation.set((Math.PI + 0.2) * 2, (Math.PI + 0.845) * 2, 0);
-  modelContainer.add(model);
-  modelContainer.position.set(0, -0.04, 0);
-  scene.add(modelContainer);
-});
+// loader.load(gunModel, (gltf) => {
+//   const model = gltf.scene;
+//   const box = new THREE.Box3().setFromObject(model);
+//   const center = box.getCenter(new THREE.Vector3());
+//   model.position.x -= center.x;
+//   model.position.z -= center.z;
+//   model.position.y -= center.y;
+//   model.scale.set(0.8, 0.8, 0.8);
+//   model.rotation.set((Math.PI + 0.2) * 2, (Math.PI + 0.845) * 2, 0);
+//   modelContainer.add(model);
+//   modelContainer.position.set(0, -0.1, 0);
+//   scene.add(modelContainer);
+// });
 
 const mousePosition = {
   x: 0,
   y: 0,
 };
 
-const gunCanvas = document.getElementById("Gun_Canvas");
+// window.addEventListener("mousemove", (event) => {
+//   mousePosition.x = -(event.clientX / window.innerWidth - 0.5);
+//   mousePosition.y = event.clientY / window.innerHeight - 0.5;
+//   modelContainer.rotation.y = mousePosition.x * 1.4;
+//   modelContainer.rotation.x = -mousePosition.y * 1.6;
+//   modelContainer.rotation.z = -mousePosition.x * 0.11;
+// });
 
+const gunCanvas = document.getElementById("Gun_Canvas");
 const renderer = new THREE.WebGLRenderer({ canvas: gunCanvas });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -55,16 +63,8 @@ window.addEventListener("resize", () => {
   camera.updateProjectionMatrix();
 });
 
-window.addEventListener("mousemove", (event) => {
-  mousePosition.x = -(event.clientX / window.innerWidth - 0.5);
-  mousePosition.y = event.clientY / window.innerHeight - 0.5;
-  modelContainer.rotation.y = mousePosition.x * 1.4;
-  modelContainer.rotation.x = -mousePosition.y * 1.6;
-  modelContainer.rotation.z = -mousePosition.x * 0.11;
-});
-
-function animate() {
-  window.requestAnimationFrame(animate);
-  renderer.render(scene, camera);
-}
-animate();
+// function animate() {
+//   window.requestAnimationFrame(animate);
+//   renderer.render(scene, camera);
+// }
+// animate();

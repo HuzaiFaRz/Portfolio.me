@@ -4,13 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <!-- <link rel="stylesheet" href="./src/style.css" /> -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <canvas id="Gun_Canvas"></canvas>
-
-    <h1>helo</h1>
+    <main class="w-full min-h-screen overflow-x-hidden relative bg-[#000000]">
+      <nav
+        class="fixed top-0 left-0 w-full h-18 px-5 py-5 flex justify-between items-center bg-[#FF0000] text-[#F5F0E8]"
+        id="Navbar"
+      >
+        <a href="/" id="Navbar_Logo">
+          <h1 class="text-3xl font-custom">Huzaifa</h1>
+        </a>
+        <button
+          class="w-[50px] h-[50px] bg-[#830000] rounded-full relative overflow-hidden"
+          id="Navbar_Button"
+        >
+          <i
+            class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
+          ></i>
+          <span
+            class="bg-[#BC0202] scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
+          ></span>
+        </button>
+      </nav>
+      <canvas id="Gun_Canvas"></canvas>
+    </main>
 
     <script src="/src/3d-Models/gun.js" type="module"></script>
+    <script src="/src/scripts/navbar.js" type="module"></script>
+    <script src="/src/main.js" type="module"></script>
   </body>
 </html>
