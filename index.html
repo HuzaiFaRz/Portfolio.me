@@ -11,42 +11,51 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <main class="w-full min-h-screen overflow-x-hidden relative bg-[#000000]">
-      <header
-        class="fixed top-0 left-0 w-full h-[70px] px-5 py-5 flex justify-between items-center bg-[#FF0000] text-[#F5F0E8] z-10"
-        id="Header"
-      >
-        <a href="/" id="Header_Logo">
-          <h1 class="text-3xl font-custom">Huzaifa</h1>
-        </a>
-        <button
-          class="w-[50px] h-[50px] bg-[#BC0202] rounded-full relative overflow-hidden"
-          id="Header_Button"
+    <main class="w-full min-h-screen overflow-xhidden">
+      <div class="w-full h-full relative" id="Hero">
+        <header
+          class="fixed top-0 left-0 w-full h-17.5 px-5 py-5 flex justify-between items-center bg-[#FF0000] text-[#F5F0E8] z-10"
+          id="Header"
         >
-          <i
-            class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
-          ></i>
-          <span
-            class="bg-[#830000] scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
-          ></span>
-        </button>
-      </header>
-      <nav
-        id="Navbar"
-        class="w-[50px] h-[50px] fixed right-0 z-1 bg-[#830000] rounded-bl-full rounded-tl-4xl"
-      ></nav>
+          <a href="/" id="Header_Logo">
+            <h1 class="text-3xl font-custom underline">Huzaifa</h1>
+          </a>
+          <button
+            class="w-[50px] h-[50px] bg-[#BC0202] rounded-full relative overflow"
+            id="Header_Button"
+          >
+            <i
+              class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
+            ></i>
+            <span
+              class="bg-[#830000] scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
+            ></span>
+          </button>
+        </header>
+        <nav
+          id="Navbar"
+          class="w-[50px] h-[50px] fixed right-0 z-1 bg-[#830000] rounded-bl-full rounded-tl-4xl"
+        ></nav>
 
-      <section class="" id="Hero">
-        <h1>LET'S BUILD TOGETHER</h1>
+        <section class="w-full h-screen pt-17.5 relative overflw-hidden bg-[#830000]">
+          <div class="absolute">
+
+            <canvas  id="Hero_Circle"></canvas>
+          </div>
+
+          <div class="w-full h-[300px]">hello i am</div>
+          <div class="w-full h-[600px] absolute" id="Gun_Container">
+            <canvas id="Gun_Canvas"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <section class="w-full h-full relative bg-blue-800" id="Hero">
+        <div class="w-full h-[300px] bg-amr-500">hello i am</div>
       </section>
-
-      <canvas
-        id="Gun_Canvas"
-        class="absolute w-full h-[50px bg-red-300]"
-      ></canvas>
     </main>
 
-    <script src="/src/3d-Models/gun.js" type="module"></script>
+    <script src="/src/3d-Models/topSphere.js" type="module"></script>
     <script src="/src/scripts/header.js" type="module"></script>
     <script src="/src/main.js" type="module"></script>
   </body>
