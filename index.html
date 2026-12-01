@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <main class="w-full min-h-screen overflow-xhidden">
+    <main class="w-full min-h-screen overflow-xhidden bg-black">
       <div class="w-full h-full relative" id="Hero">
         <header
           class="fixed top-0 left-0 w-full h-17.5 px-5 py-5 flex justify-between items-center bg-[#FF0000] text-[#F5F0E8] z-10"
@@ -34,15 +34,16 @@
         </header>
         <nav
           id="Navbar"
-          class="w-[50px] h-[50px] fixed right-0 z-1 bg-[#830000] rounded-bl-full rounded-tl-4xl"
+          class="w-[50px] h-[50px] fixed z-1 bg-[#830000] rounded-bl-full rounded-tl-4xl"
         ></nav>
 
-        <section class="w-full h-screen pt-17.5 relative overflw-hidden bg-[#830000]">
-          <div class="absolute">
+        <div class="absolute">
+          <canvas id="Hero_Circle"></canvas>
+        </div>
 
-            <canvas  id="Hero_Circle"></canvas>
-          </div>
-
+        <section
+          class="w-full h-screen pt-17.5 relative overflw-hidden bg-back"
+        >
           <div class="w-full h-[300px]">hello i am</div>
           <div class="w-full h-[600px] absolute" id="Gun_Container">
             <canvas id="Gun_Canvas"></canvas>

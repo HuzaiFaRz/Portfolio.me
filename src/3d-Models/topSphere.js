@@ -1,7 +1,12 @@
 import * as THREE from "three";
 
-import circleFragment from "../glsl/circleFragment.glsl";
-import circleVertex from '../glsl/circleVertex.glsl'
+import boxFragment from "../glsl/boxFragment.glsl";
+import boxVertex from "../glsl/boxVertex.glsl";
+import {
+  EffectComposer,
+  RenderPass,
+  UnrealBloomPass,
+} from "three/examples/jsm/Addons.js";
 
 const hero = document.getElementById("Hero");
 
@@ -27,38 +32,51 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(hero.clientWidth, hero.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-const torusGeometry = new THREE.TorusGeometry(10, 0.9, 64, 200);
-const torusMaterial = new THREE.MeshPhysicalMaterial({
-  color: "#FF0000",
+const composer = new EffectComposer(renderer);
+
+composer.addPass(new RenderPass(scene, camera));
+
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(hero.clientWidth, hero.clientHeight),
+  2.1, // Strength
+  1.5, // Radius
+  0.1, // Threshold
+);
+
+composer.addPass(bloomPass);
+
+const boxGeometry = new THREE.BoxGeometry(10, 16, 2);
+const boxMaterial = new THREE.MeshBasicMaterial({
+  color: 0x830000,
+});
+
+const box = new THREE.Mesh(boxGeometry, boxMaterial);
+box.rotation.x = 1.5;
+
+
+box.position.set(0, 8, 0);
+
+scene.add(box);
+const glowMaterial = new THREE.ShaderMaterial({
+  fragmentShader: boxFragment,
+  vertexShader: boxVertex,
+  uniforms: {
+    uGlowColor: { value: new THREE.Color("white") },
+    uIntensity: { value: 0.4 },
+    uTime: { value: 0 },
+  },
 
   transparent: true,
-  opacity: 1,
-  roughness: 0.15,
+  blending: THREE.AdditiveBlending,
   depthWrite: false,
+  depthTest: false,
 });
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(10, 16), glowMaterial);
 
-const ring = new THREE.Mesh(torusGeometry, torusMaterial);
-ring.rotation.y = -1.9;
-ring.position.set(18, 0, 0);
+glow.position.copy(box.position);
+glow.rotation.copy(box.rotation);
 
-const sphereGeometry = new THREE.SphereGeometry(10, 32, 32);
-const sphereMaterial = new THREE.ShaderMaterial({
-  fragmentShader: circleFragment,
-  vertexShader: circleVertex,
-});
-
-const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-sphere.rotation.y = -1.9;
-sphere.position.set(18, 0, 0);
-
-scene.add(sphere);
-scene.add(ring);
-
-const ambientLight = new THREE.AmbientLight("white", 1);
-scene.add(ambientLight);
-const pointLight = new THREE.PointLight("white", 1, 100);
-pointLight.position.set(0, 10, 10);
-scene.add(pointLight);
+scene.add(glow);
 
 window.addEventListener("resize", () => {
   renderer.setSize(hero.clientWidth, hero.clientHeight);
@@ -68,6 +86,7 @@ window.addEventListener("resize", () => {
 
 function animate() {
   window.requestAnimationFrame(animate);
-  renderer.render(scene, camera);
+  glowMaterial.uniforms.uTime.value += 0.1;
+  composer.render();
 }
 animate();
