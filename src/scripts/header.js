@@ -1,5 +1,6 @@
 import gsap from "gsap";
 
+
 const navbar = document.getElementById("Navbar");
 const headerButton = document.getElementById("Header_Button");
 
@@ -38,8 +39,8 @@ headerButton.addEventListener("mouseleave", () => {
 });
 
 gsap.set(navbar, {
-  left: headerButton.getBoundingClientRect().x + "px",
-  top: headerButton.getBoundingClientRect().y + "px",
+  top: "50px",
+  right: "25px",
 });
 
 headerButton.addEventListener("click", (event) => {
@@ -58,11 +59,13 @@ headerButton.addEventListener("click", (event) => {
   }
 
   navButtonAnimaHandler(event);
+
+  
   gsap.to(navbar, {
-    left: isOpen ? 0 : headerButton.getBoundingClientRect().x + "px",
-    top: isOpen ? "70px" : headerButton.getBoundingClientRect().y + "px",
-    width: isOpen ? "100%" : "50px",
-    height: isOpen ? "100vh" : "50px",
+    right: isOpen ? "0" : "25px",
+    top: isOpen ? "70px" : "50px",
+    width: isOpen ? "100%" : "0px",
+    height: isOpen ? "100vh" : "0px",
     duration: 0.3,
     ease: "power1.inOut",
   });
