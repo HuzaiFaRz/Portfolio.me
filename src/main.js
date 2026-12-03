@@ -35,13 +35,12 @@ const heroHeadingSpan = document.querySelectorAll("#Hero_Heading_Span");
 let hover = 4;
 
 heroHeadingSpan.forEach((e, i) => {
-  if (hover <= i) {
-    console.log(e);
-  }
+  // if (hover < i) {
+  //   i
+  //   console.log(i-heroHeadingSpan.length);
+  // }
 
   e.addEventListener("mouseenter", () => {
-    console.log(rt);
-    // console.log(e,i)
     gsap.to(e, {
       scale: 1.4,
       duration: 0.2,
