@@ -38,7 +38,7 @@ loader.load(gunModel, (gltf) => {
   model.scale.set(0.8, 0.8, 0.8);
   model.rotation.set((Math.PI + 0.2) * 2, (Math.PI + 0.835) * 2, 0);
   modelContainer.add(model);
-  modelContainer.position.set(0, 0.055, 0);
+  modelContainer.position.set(0, 0.035, 0);
   scene.add(modelContainer);
 });
 
@@ -47,9 +47,7 @@ const mousePosition = {
   y: 0,
 };
 
-const pageMain = document.getElementById("Page-Main");
-
-pageMain.addEventListener("mousemove", (event) => {
+hero.addEventListener("mousemove", (event) => {
   mousePosition.x = -(event.clientX / hero.clientWidth - 0.455);
   mousePosition.y = event.clientY / hero.clientHeight - 0.5;
   modelContainer.rotation.y = mousePosition.x * 1;

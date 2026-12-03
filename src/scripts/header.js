@@ -40,7 +40,7 @@ headerButton.addEventListener("mouseleave", () => {
 
 gsap.set(navbar, {
   top: "50px",
-  right: "25px",
+  right: "2px",
 });
 
 headerButton.addEventListener("click", (event) => {
@@ -62,7 +62,7 @@ headerButton.addEventListener("click", (event) => {
 
   
   gsap.to(navbar, {
-    right: isOpen ? "0" : "25px",
+    right: isOpen ? "0" : "2px",
     top: isOpen ? "70px" : "50px",
     width: isOpen ? "100%" : "0px",
     height: isOpen ? "100vh" : "0px",

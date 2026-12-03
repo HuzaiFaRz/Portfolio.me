@@ -2,8 +2,7 @@ import * as THREE from "three";
 
 import boxFragment from "../glsl/boxFragment.glsl";
 import boxVertex from "../glsl/boxVertex.glsl";
-import lineVertex from "../glsl/lineVertex.glsl";
-import lineFragment from "../glsl/lineFragment.glsl";
+
 import {
   EffectComposer,
   RenderPass,
@@ -11,6 +10,7 @@ import {
 } from "three/examples/jsm/Addons.js";
 
 const hero = document.getElementById("Hero");
+const heroCanvas = document.getElementById("Hero_Circle");
 
 const scene = new THREE.Scene();
 
@@ -21,108 +21,83 @@ const camera = new THREE.PerspectiveCamera(
   100,
 );
 
-camera.position.z = 20;
-
-const heroCanvas = document.getElementById("Hero_Circle");
+camera.position.z = 5;
 
 const renderer = new THREE.WebGLRenderer({
   canvas: heroCanvas,
-  alpha: true,
   antialias: true,
 });
 
-const renderTarget = new THREE.WebGLRenderTarget(
-  window.innerWidth,
-  window.innerHeight,
-  { type: THREE.HalfFloatType },
-);
+scene.background = new THREE.Color("#0b291e");
 
-renderer.setSize(hero.clientWidth, hero.clientHeight);
+renderer.setSize(hero.clientWidth,  hero.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+// Post Processing
 const composer = new EffectComposer(renderer);
 
 composer.addPass(new RenderPass(scene, camera));
 
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(hero.clientWidth, hero.clientHeight),
-  2.1, // Strength
-  1.5, // Radius
-  0.1, // Threshold
+  1.5, // Strength
+  0.9, // Radius
+  0.199, // Threshold
 );
-
 composer.addPass(bloomPass);
-
-const boxGeometry = new THREE.BoxGeometry(10, 16, 2);
-const boxMaterial = new THREE.MeshBasicMaterial({
-  color: 0x830000,
+const boxGeometry = new THREE.BoxGeometry(5, 2, 0.5);
+const boxMaterial = new THREE.ShaderMaterial({
+  vertexShader: boxVertex,
+  fragmentShader: boxFragment,
+  uniforms: {
+    uGlowColor: { value: new THREE.Color("#408A71") },
+    uIntensity: { value: 1 },
+    uTime: { value: 0 },
+  },
+  toneMapped: false,
+  transparent: false,
 });
 
 const box = new THREE.Mesh(boxGeometry, boxMaterial);
-box.rotation.y = 0;
-box.rotation.x = 1.6;
-box.rotation.z = 1.6;
 
-box.position.set(0, 8, 0);
+box.rotation.set(1.2, 0, 0);
+box.position.set(0, 1.5, 0);
 
 scene.add(box);
-const glowMaterial = new THREE.ShaderMaterial({
-  fragmentShader: boxFragment,
-  vertexShader: boxVertex,
-  uniforms: {
-    uGlowColor: { value: new THREE.Color("white") },
-    uIntensity: { value: 0.4 },
-    uTime: { value: 0 },
-  },
 
-  transparent: true,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false,
-  depthTest: false,
-});
-const glow = new THREE.Mesh(new THREE.PlaneGeometry(10, 16), glowMaterial);
+// Line
+const geometry = new THREE.PlaneGeometry(0.2, 3);
 
-glow.position.copy(box.position);
-glow.rotation.copy(box.rotation);
-scene.add(glow);
-
-const geometry = new THREE.PlaneGeometry(1, 15, 100, 100);
-const material = new THREE.ShaderMaterial({
-  vertexShader: lineVertex,
-  fragmentShader: lineFragment,
-  uniforms: {
-    uTime: { value: 0 },
-  },
-  transparent: true,
-
-  side: THREE.DoubleSide,
+const material = new THREE.MeshBasicMaterial({
+  color: "#408A71",
 });
 
 const line = new THREE.Mesh(geometry, material);
 
-line.position.set(0, 13, 0);
+line.position.set(0, 3, 0);
 
 scene.add(line);
 
-// heroCanvas.addEventListener("mousemove", (event) => {
-//   const vector = new THREE.Vector3();
-//   const screenX = (vector.x * 0.5 + 0.5) * heroCanvas.clientWidth;
-//   if (screenX - 20 < event.clientX && screenX + 20 > event.clientX) {
-//     const x = event.clientX / screenX;
-//     material.uniforms.uTime.value += x;
-//   }
-// });
-
+// Resize
 window.addEventListener("resize", () => {
-  renderer.setSize(hero.clientWidth, hero.clientHeight);
-  camera.aspect = hero.clientWidth / hero.clientHeight;
+  const width = hero.clientWidth;
+  const height = hero.clientHeight;
+
+  renderer.setSize(width, height);
+  composer.setSize(width, height);
+
+  camera.aspect = width / height;
   camera.updateProjectionMatrix();
 });
 
+// Animation
+const clock = new THREE.Clock();
+
 function animate() {
-  window.requestAnimationFrame(animate);
-  // box.rotation.z += 0.001;
-  // glow.rotation.z += 0.001;
+  requestAnimationFrame(animate);
+
+  
   composer.render();
 }
+
 animate();

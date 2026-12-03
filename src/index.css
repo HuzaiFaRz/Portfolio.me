@@ -1,24 +1,28 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "custom";
+  font-family: "Bulgatti";
   src: url(/src/assets/fonts/Bulgatti.ttf) format("truetype");
 }
 
 @font-face {
-  font-family: "new";
-  src: url(/src/assets/fonts/Eczar-Medium.ttf) format("truetype");
+  font-family: "Eczar-Bold";
+  src: url(/src/assets/fonts/Eczar-ExtraBold.ttf) format("truetype");
 }
 
 @font-face {
-  font-family: "old";
+  font-family: "SvetlanaC-Bold";
   src: url(/src/assets/fonts/SvetlanaC-Bold.ttf) format("truetype");
 }
 
 @theme {
-  --font-custom: "custom";
-  --font-new: "new";
-  --font-old: "old";
+  --font-bulgatti: "Bulgatti";
+  --font-eczar-bold: "Eczar-Bold";
+  --font-svetlanaC-bold: "SvetlanaC-Bold";
+  --color-color1: #0b291e;
+  --color-color2: #285a48;
+  --color-color3: #408a71;
+  --color-color4: #b0e4cc;
 }
 
 input:focus,
@@ -32,24 +36,11 @@ button,
 a {
   cursor: pointer !important;
 }
-#Navbar {
-  box-shadow:
-    rgba(0, 0, 0, 0.25) 0px 54px 55px,
-    rgba(0, 0, 0, 0.12) 0px -12px 30px,
-    rgba(0, 0, 0, 0.12) 0px 4px 6px,
-    rgba(0, 0, 0, 0.17) 0px 12px 13px,
-    rgba(0, 0, 0, 0.09) 0px -3px 5px !important;
-}
 
-*{
+* {
   user-select: none !important;
 }
 
-.text-glow {
-  color: rgba(129, 0, 0, 0.9);
-  text-shadow:
-    8px 0px 12px rgba(180, 0, 0, 0.9),
-    18px 0px 25px rgba(100, 0, 0, 0.65),
-    -5px 0px 12px rgba(150, 0, 0, 0.3),
-    -15px 0px 25px rgba(131, 0, 0, 0.3);
+.t {
+  color: rgb(64, 138, 113);
 }

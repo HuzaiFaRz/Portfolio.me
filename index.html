@@ -11,59 +11,80 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <main class="w-full h-full relative overflow-x-hidden">
-      <div class="w-full h-full relative bg-black" id="Page-Main">
+    <main class="w-full h-full relative overflow-x-hidden bg-color1">
+      <div class="w-full h-full relative z-10 border-b" id="Hero">
         <header
-          class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-10 flex items-center justify-between bg-[#FF0000] text-[#F5F0E8]"
+          class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-10 flex items-center justify-between bg-color4 text-color1"
           id="Header"
         >
           <a href="/" id="Header_Logo">
-            <h1 class="text-3xl font-custom font-light underline">Huzaifa</h1>
+            <h1 class="text-3xl font-bulgatti underline">Huzaifa</h1>
           </a>
 
           <button
-            class="w-[50px] h-[50px] bg-[#BC0202] rounded-full relative"
+            class="w-[50px] h-[50px] bg-color3 rounded-full relative text-white"
             id="Header_Button"
           >
             <i
               class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
             ></i>
             <span
-              class="bg-[#830000] scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
+              class="bg-color1 scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
             ></span>
           </button>
         </header>
         <nav
           id="Navbar"
-          class="w-0 h-0 fixed z-1 bg-[rgb(131,0,0)] rounded-bl-full rounded-tl-4xl"
+          class="w-0 h-0 fixed z-9 bg-color4 rounded-bl-full rounded-tl-4xl"
         ></nav>
-        <section class="w-full h-screen pt-17.5 relative" id="Hero">
-          <div class="w-full h-full relative">
-            <canvas class="absolute top-0" id="Hero_Circle"></canvas>
-            <canvas class="absolute top-[30%]" id="Gun_Canvas"></canvas>
-            <div
-              class="w-full h-full absolute top-[40%] flex flex-col items-center"
+
+        <section class="w-full h-screen pt-17.5 relative bg-color1 flex justify-center items-center">
+          <canvas class="absolute top-0" id="Hero_Circle"></canvas>
+          <canvas class="absolute top-[30%]" id="Gun_Canvas"></canvas>
+          <div
+            class="w-full h-full absolute flex flex-col items-center justify-center"
+          >
+            <h1
+              class="flex flex-wrap justify-center items-center gap-4 text-9xl font-eczar-bold text-color3 cursor-pointer"
+              id="Hero_Heading"
             >
-              <h1 class="text-9xl font-new text-glow">DESIGN. DEVELOP.</h1>
-              <!-- <h1 class="text-9xl font-new">EXPERIMENT</h1> -->
-            </div>
+              <span class="flex gap-4">
+                <span id="Hero_Heading_Span">D</span>
+                <span id="Hero_Heading_Span">E</span>
+                <span id="Hero_Heading_Span">S</span>
+                <span id="Hero_Heading_Span">I</span>
+                <span id="Hero_Heading_Span">G</span>
+                <span id="Hero_Heading_Span">N</span>
+              </span>
+              <span></span>
+              <span class="flex gap-4">
+                <span id="Hero_Heading_Span">D</span>
+                <span id="Hero_Heading_Span">E</span>
+                <span id="Hero_Heading_Span">V</span>
+                <span id="Hero_Heading_Span">E</span>
+                <span id="Hero_Heading_Span">L</span>
+                <span id="Hero_Heading_Span">O</span>
+                <span id="Hero_Heading_Span">P</span>
+              </span>
+            </h1>
+            <!-- <h1 class="text-9xl font-new">EXPERIMENT</h1> -->
           </div>
         </section>
       </div>
 
       <div
-        class="w-[150px] text-center text-[#F5F0E8]/50 py-2 px-2 fixed z-10 rounded-4xl bottom-4 right-4 bg-[#830000] cursor-pointer"
+        class="w-[150px] text-center bg-color2 text-color4 py-2 px-2 fixed z-10 rounded-4xl bottom-4 right-4 cursor-pointer"
         id="Scroll_Button"
       >
-        <span class="font-old text-xl">
+        <span class="font-svetlanaC-bold text-xl">
           Scroll <i class="ri-arrow-down-double-fill ri-lg"></i
         ></span>
       </div>
 
-      <section class="w-full h-screen bg-red-400">
+      <section class="w-full h-screen bg-color1 border-b">
         <div class="w-full h-[300px]">section 2</div>
       </section>
-      <section class="w-full h-screen bg-blue-400">
+      <section class="w-full h-screen bg-color2 border-b">
         <div class="w-full h-[300px]">section 2</div>
       </section>
     </main>
