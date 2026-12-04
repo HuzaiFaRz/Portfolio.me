@@ -19,7 +19,7 @@ scrollButton.addEventListener("click", () => {
       lerp: 0.1,
     });
   }
-  if (lenis.scroll <= 400) {
+  if (lenis.scroll <= document.documentElement.scrollTop) {
     lenis.scrollTo(section, {
       offset: document.documentElement.clientHeight,
       duration: 0.5,
@@ -29,31 +29,65 @@ scrollButton.addEventListener("click", () => {
   }
 });
 
-const heroHeading = document.getElementById("Hero_Heading");
 const heroHeadingSpan = document.querySelectorAll("#Hero_Heading_Span");
+const heroHeading = document.getElementById("Hero_Heading");
 
-let hover = 4;
+const heroHeadingHandler = (isMouseOverInHeading, e) => {
+  gsap.to(e, {
+    scale: isMouseOverInHeading ? 1.3 : 1,
+    duration: 0.2,
+    ease: "power1.inOut",
+  });
+};
 
 heroHeadingSpan.forEach((e, i) => {
-  // if (hover < i) {
-  //   i
-  //   console.log(i-heroHeadingSpan.length);
-  // }
-
   e.addEventListener("mouseenter", () => {
-    gsap.to(e, {
-      scale: 1.4,
-      duration: 0.2,
-      ease: "power1.inOut",
-    });
+    heroHeadingHandler(true, e);
+  });
+  e.addEventListener("mouseleave", () => {
+    heroHeadingHandler(false, e);
   });
 });
 
-heroHeadingSpan.forEach((e) => {
-  e.addEventListener("mouseleave", () => {
-    gsap.to(e, {
-      scale: 1,
-      duration: 0.2,
+// console.log(window.scrollh/)
+
+const heroBoxesContainer = document.getElementById("Hero_Boxes_Container");
+
+const boxSize = 80;
+const boxCountX = Math.ceil(heroBoxesContainer.clientWidth / boxSize);
+const boxCountY = Math.ceil(heroBoxesContainer.clientHeight / boxSize);
+
+const boxWidth = heroBoxesContainer.clientWidth / boxCountX;
+const boxHeight = heroBoxesContainer.clientHeight / boxCountY;
+
+for (let y = 0; y < boxCountY; y++) {
+  for (let x = 0; x < boxCountX; x++) {
+    const box = document.createElement("div");
+    box.style.backgroundColor = "#000";
+    box.style.width = `${boxWidth}px`;
+    box.style.height = `${boxHeight}px`;
+    box.style.border = "1px solid #285a48";
+    box.style.flexShrink = "0";
+    box.id = "box";
+    heroBoxesContainer.appendChild(box);
+  }
+}
+
+const heroBox = document.querySelectorAll("#box");
+
+heroBox.forEach((elem, ind) => {
+  elem.addEventListener("mousemove", () => {
+    gsap.to(elem, {
+      backgroundColor: "#408a71",
+      duration: 0.1,
+      ease: "power1.inOut",
+    });
+  });
+  elem.addEventListener("mouseleave", () => {
+    gsap.to(elem, {
+      backgroundColor: "#000",
+      duration: 0.4,
+      delay: 0.4,
       ease: "power1.inOut",
     });
   });

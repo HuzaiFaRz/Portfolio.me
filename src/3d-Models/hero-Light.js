@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
-import boxFragment from "../glsl/boxFragment.glsl";
-import boxVertex from "../glsl/boxVertex.glsl";
+import lightFragment from "../glsl/lightFragment.glsl";
+import lightVertex from "../glsl/lightVertex.glsl";
 
 import {
   EffectComposer,
@@ -9,14 +9,16 @@ import {
   UnrealBloomPass,
 } from "three/examples/jsm/Addons.js";
 
-const hero = document.getElementById("Hero");
-const heroCanvas = document.getElementById("Hero_Circle");
+const heroLightContainer = document.getElementById("Hero_Light_Container");
+const heroLightCanvas = document.getElementById("Hero_Light");
+
+let height = heroLightContainer.clientHeight;
 
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(
   75,
-  hero.clientWidth / hero.clientHeight,
+  heroLightContainer.clientWidth / heroLightContainer.clientHeight,
   0.1,
   100,
 );
@@ -24,13 +26,15 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.z = 5;
 
 const renderer = new THREE.WebGLRenderer({
-  canvas: heroCanvas,
+  canvas: heroLightCanvas,
+  alpha: true,
   antialias: true,
 });
 
-scene.background = new THREE.Color("#0b291e");
+renderer.setClearColor(0x000000, 0);
+scene.background = null;
 
-renderer.setSize(hero.clientWidth,  hero.clientHeight);
+renderer.setSize(heroLightContainer.clientWidth, height);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 // Post Processing
@@ -39,7 +43,7 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 
 const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(hero.clientWidth, hero.clientHeight),
+  new THREE.Vector2(heroLightContainer.clientWidth, height),
   1.5, // Strength
   0.9, // Radius
   0.199, // Threshold
@@ -47,15 +51,17 @@ const bloomPass = new UnrealBloomPass(
 composer.addPass(bloomPass);
 const boxGeometry = new THREE.BoxGeometry(5, 2, 0.5);
 const boxMaterial = new THREE.ShaderMaterial({
-  vertexShader: boxVertex,
-  fragmentShader: boxFragment,
+  vertexShader: lightVertex,
+  fragmentShader: lightFragment,
+
   uniforms: {
     uGlowColor: { value: new THREE.Color("#408A71") },
     uIntensity: { value: 1 },
-    uTime: { value: 0 },
   },
+
+  transparent: true,
+  depthWrite: false,
   toneMapped: false,
-  transparent: false,
 });
 
 const box = new THREE.Mesh(boxGeometry, boxMaterial);
@@ -65,7 +71,6 @@ box.position.set(0, 1.5, 0);
 
 scene.add(box);
 
-// Line
 const geometry = new THREE.PlaneGeometry(0.2, 3);
 
 const material = new THREE.MeshBasicMaterial({
@@ -78,25 +83,18 @@ line.position.set(0, 3, 0);
 
 scene.add(line);
 
-// Resize
 window.addEventListener("resize", () => {
-  const width = hero.clientWidth;
-  const height = hero.clientHeight;
-
+  const width = heroLightContainer.clientWidth;
+  const height = heroLightContainer.clientHeight;
   renderer.setSize(width, height);
   composer.setSize(width, height);
-
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
 });
 
-// Animation
-const clock = new THREE.Clock();
-
 function animate() {
   requestAnimationFrame(animate);
 
-  
   composer.render();
 }
 

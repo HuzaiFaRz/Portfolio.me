@@ -41,6 +41,7 @@ a {
   user-select: none !important;
 }
 
-.t {
-  color: rgb(64, 138, 113);
+#Hero_Heading_Span {
+  pointer-events: all;
+  z-index: 0;
 }

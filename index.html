@@ -11,69 +11,78 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <main class="w-full h-full relative overflow-x-hidden bg-color1">
-      <div class="w-full h-full relative z-10 border-b" id="Hero">
-        <header
-          class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-10 flex items-center justify-between bg-color4 text-color1"
-          id="Header"
+    <main class="w-full min-h-screen overflow-x-hidden bg-color1">
+      <header
+        class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-60 flex items-center justify-between pointer-events-none text-color4"
+        id="Header"
+      >
+        <a href="/" id="Header_Logo">
+          <h1 class="text-3xl font-bulgatti underline pointer-events-auto">
+            Huzaifa
+          </h1>
+        </a>
+
+        <button
+          class="w-[50px] h-[50px] bg-color3 rounded-full relative text-white pointer-events-auto"
+          id="Header_Button"
         >
-          <a href="/" id="Header_Logo">
-            <h1 class="text-3xl font-bulgatti underline">Huzaifa</h1>
-          </a>
+          <i
+            class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
+          ></i>
+          <span
+            class="bg-color1 scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
+          ></span>
+        </button>
+      </header>
+      <nav
+        id="Navbar"
+        class="w-0 h-0 fixed z-50 bg-color1 rounded-bl-full rounded-tl-4xl"
+      ></nav>
 
-          <button
-            class="w-[50px] h-[50px] bg-color3 rounded-full relative text-white"
-            id="Header_Button"
-          >
-            <i
-              class="ri-menu-4-line ri-lg absolute top-1/2 left-1/2 -translate-1/2 z-10"
-            ></i>
-            <span
-              class="bg-color1 scale-0 w-full h-full absolute rounded-full top-1/2 left-1/2 -translate-1/2"
-            ></span>
-          </button>
-        </header>
-        <nav
-          id="Navbar"
-          class="w-0 h-0 fixed z-9 bg-color4 rounded-bl-full rounded-tl-4xl"
-        ></nav>
+      <section
+        class="w-full h-svh bg-color1 border-b relative overflow-hidden flex flex-wrap content-start border-b-color2"
+      >
+        <div
+          class="w-full h-full absolute z-20 flex flex-wrap content-start"
+          id="Hero_Boxes_Container"
+        ></div>
+        <div
+          class="w-full h-full absolute z-30 pointer-events-none mix-blend-screen"
+          id="Hero_Light_Container"
+        >
+          <canvas class="block" id="Hero_Light"></canvas>
+        </div>
 
-        <section class="w-full h-screen pt-17.5 relative bg-color1 flex justify-center items-center">
-          <canvas class="absolute top-0" id="Hero_Circle"></canvas>
-          <canvas class="absolute top-[30%]" id="Gun_Canvas"></canvas>
-          <div
-            class="w-full h-full absolute flex flex-col items-center justify-center"
+        <div
+          class="w-full h-full flex justify-center items-end absolute z-40 pointer-events-none"
+        >
+          <h1
+            class="flex flex-col items-center gap-5 text-9xl mb-10 font-eczar-bold text-color2"
+            id="Hero_Heading"
           >
-            <h1
-              class="flex flex-wrap justify-center items-center gap-4 text-9xl font-eczar-bold text-color3 cursor-pointer"
-              id="Hero_Heading"
-            >
-              <span class="flex gap-4">
-                <span id="Hero_Heading_Span">D</span>
-                <span id="Hero_Heading_Span">E</span>
-                <span id="Hero_Heading_Span">S</span>
-                <span id="Hero_Heading_Span">I</span>
-                <span id="Hero_Heading_Span">G</span>
-                <span id="Hero_Heading_Span">N</span>
-              </span>
-              <span></span>
-              <span class="flex gap-4">
-                <span id="Hero_Heading_Span">D</span>
-                <span id="Hero_Heading_Span">E</span>
-                <span id="Hero_Heading_Span">V</span>
-                <span id="Hero_Heading_Span">E</span>
-                <span id="Hero_Heading_Span">L</span>
-                <span id="Hero_Heading_Span">O</span>
-                <span id="Hero_Heading_Span">P</span>
-              </span>
-            </h1>
-            <!-- <h1 class="text-9xl font-new">EXPERIMENT</h1> -->
-          </div>
-        </section>
-      </div>
+            <span class="flex gap-4">
+              <span id="Hero_Heading_Span">D</span>
+              <span id="Hero_Heading_Span">E</span>
+              <span id="Hero_Heading_Span">S</span>
+              <span id="Hero_Heading_Span">I</span>
+              <span id="Hero_Heading_Span">G</span>
+              <span id="Hero_Heading_Span">N</span>
+            </span>
+            <span class="flex gap-4">
+              <span id="Hero_Heading_Span">D</span>
+              <span id="Hero_Heading_Span">E</span>
+              <span id="Hero_Heading_Span">V</span>
+              <span id="Hero_Heading_Span">E</span>
+              <span id="Hero_Heading_Span">L</span>
+              <span id="Hero_Heading_Span">O</span>
+              <span id="Hero_Heading_Span">P</span>
+            </span>
+          </h1>
+        </div>
+      </section>
 
       <div
-        class="w-[150px] text-center bg-color2 text-color4 py-2 px-2 fixed z-10 rounded-4xl bottom-4 right-4 cursor-pointer"
+        class="w-[150px] text-center bg-color2 text-color4 py-2 px-2 fixed z-40 rounded-4xl bottom-4 right-4 cursor-pointer"
         id="Scroll_Button"
       >
         <span class="font-svetlanaC-bold text-xl">
@@ -81,16 +90,13 @@
         ></span>
       </div>
 
-      <section class="w-full h-screen bg-color1 border-b">
-        <div class="w-full h-[300px]">section 2</div>
-      </section>
-      <section class="w-full h-screen bg-color2 border-b">
-        <div class="w-full h-[300px]">section 2</div>
-      </section>
+      <section
+        class="w-full h-screen bg-color1 border-b relative overflow-hidden flex flex-wrap content-start"
+        id="Section_Second"
+      ></section>
     </main>
 
-    <script src="/src/3d-Models/topSphere.js" type="module"></script>
-    <script src="/src/3d-Models/gun.js" type="module"></script>
+    <script src="/src/3d-Models/hero-Light.js" type="module"></script>
     <script src="/src/scripts/header.js" type="module"></script>
     <script src="/src/main.js" type="module"></script>
   </body>
