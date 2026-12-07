@@ -39,53 +39,46 @@
         class="w-0 h-0 fixed z-50 bg-color1 rounded-bl-full rounded-tl-4xl"
       ></nav>
 
-      <section
-        class="w-full h-svh border-b relative overflow-hidden flex flex-wrap content-start border-b-color2"
-      >
+      <section class="w-full h-svh relative cursor-pointer">
         <div
-          class="w-full h-full absolute z-20 flex flex-wrap content-start"
+          class="w-full h-full absolute z-30 flex flex-wrap content-start justify-center pointer-events-auto"
           id="Hero_Boxes_Container"
-        ></div>
+        >
+          <div
+            class="absolute top-[75%] -translate-y-[75%] flex flex-col justify-center items-center"
+          >
+            <h1
+              class="text-[130px] font-space-grotesk-bold text-color1 text-shadow-3d"
+              id="Hero_Heading"
+            >
+              <span id="Hero_Heading_Span">BEYOND</span>
+              <span id="Hero_Heading_Span">THE</span>
+              <span id="Hero_Heading_Span">SCENE</span>
+            </h1>
+            <p class="text-xl font-inter-light text-color3 capitalize">
+              I craft interactive digital experiences and build meaningful
+              applications through code, motion and technology.
+            </p>
+            <button
+              class="mt-5 font-space-grotesk-bold px-4 py-2 bg-color4 text-color1"
+            >
+              Get in Touch
+            </button>
+          </div>
+        </div>
         <div
           class="w-full h-full absolute z-30 pointer-events-none mix-blend-screen"
           id="Hero_Light_Container"
         >
           <canvas class="block" id="Hero_Light"></canvas>
         </div>
-
-        <div
-          class="w-full h-full flex justify-center items-end absolute z-40 pointer-events-none"
-        >
-          <h1
-            class="flex flex-col items-center gap-5 text-9xl mb-10 font-eczar-bold text-color2"
-            id="Hero_Heading"
-          >
-            <span class="flex gap-4">
-              <span id="Hero_Heading_Span">D</span>
-              <span id="Hero_Heading_Span">E</span>
-              <span id="Hero_Heading_Span">S</span>
-              <span id="Hero_Heading_Span">I</span>
-              <span id="Hero_Heading_Span">G</span>
-              <span id="Hero_Heading_Span">N</span>
-            </span>
-            <span class="flex gap-4">
-              <span id="Hero_Heading_Span">D</span>
-              <span id="Hero_Heading_Span">E</span>
-              <span id="Hero_Heading_Span">V</span>
-              <span id="Hero_Heading_Span">E</span>
-              <span id="Hero_Heading_Span">L</span>
-              <span id="Hero_Heading_Span">O</span>
-              <span id="Hero_Heading_Span">P</span>
-            </span>
-          </h1>
-        </div>
       </section>
-
+      Creative Developer & Full Stack Developer.
       <div
-        class="w-max text-center bg-color2 text-color4 py-2 px-5 fixed z-40 bottom-4 right-4 cursor-pointer"
+        class="w-max text-center bg-color2 text-color4 py-1.5 px-4 rounded-3xl fixed z-40 bottom-4 right-4 cursor-pointer"
         id="Scroll_Button"
       >
-        <span class="font-mono text-[16px]">
+        <span class="font-dm-sans-regular text-[15px]">
           Scroll to Explore
         </span>
       </div>

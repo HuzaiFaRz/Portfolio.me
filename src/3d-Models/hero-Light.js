@@ -66,7 +66,7 @@ const boxMaterial = new THREE.ShaderMaterial({
 
 const box = new THREE.Mesh(boxGeometry, boxMaterial);
 
-box.rotation.set(1.2, 0, 0);
+box.rotation.set(1.1, 0, 0);
 box.position.set(0, 1.5, 0);
 
 scene.add(box);

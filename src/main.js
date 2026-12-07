@@ -34,8 +34,8 @@ const heroHeading = document.getElementById("Hero_Heading");
 
 const heroHeadingHandler = (isMouseOverInHeading, e) => {
   gsap.to(e, {
-    scale: isMouseOverInHeading ? 1.3 : 1,
-    duration: 0.2,
+    scale: isMouseOverInHeading ? 1.1 : 1,
+    duration: 0.4,
     ease: "power1.inOut",
   });
 };

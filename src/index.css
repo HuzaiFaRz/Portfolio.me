@@ -142,3 +142,20 @@ a {
   pointer-events: all;
   z-index: 0;
 }
+
+@utility text-shadow-glow {
+  text-shadow:
+    0 2px 2px rgba(0, 0, 0, 0.8),
+    0 5px 15px rgba(0, 255, 170, 0.12),
+    0 0 35px rgba(0, 255, 170, 0.08);
+}
+
+@utility text-shadow-3d {
+  text-shadow:
+    1px 1px 0 #285a48,
+    2px 2px 0 #1b4034,
+    3px 3px 0 #102b22,
+    4px 4px 12px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(64, 138, 113, 0.2);
+}
+
