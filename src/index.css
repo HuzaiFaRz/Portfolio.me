@@ -2,23 +2,120 @@
 
 @font-face {
   font-family: "Bulgatti";
-  src: url(/src/assets/fonts/Bulgatti.ttf) format("truetype");
+  src: url("/src/assets/fonts/Bulgatti.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
 }
 
 @font-face {
-  font-family: "Eczar-Bold";
-  src: url(/src/assets/fonts/Eczar-ExtraBold.ttf) format("truetype");
+  font-family: "DMSansLight";
+  src: url("/src/assets/fonts/DMSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
 }
 
 @font-face {
-  font-family: "SvetlanaC-Bold";
-  src: url(/src/assets/fonts/SvetlanaC-Bold.ttf) format("truetype");
+  font-family: "DMSansRegular";
+  src: url("/src/assets/fonts/DMSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DMSansBold";
+  src: url("/src/assets/fonts/DMSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EczarBold";
+  src: url("/src/assets/fonts/Eczar-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EczarRegular";
+  src: url("/src/assets/fonts/Eczar-Regular.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "InterLight";
+  src: url("/src/assets/fonts/Inter-light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "InterRegular";
+  src: url("/src/assets/fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "InterBold";
+  src: url("/src/assets/fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SpaceGroteskLight";
+  src: url("/src/assets/fonts/SpaceGrotesk-Light.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SpaceGroteskBold";
+  src: url("/src/assets/fonts/SpaceGrotesk-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SvetlanaC";
+  src: url("/src/assets/fonts/SvetlanaC.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SvetlanaCBold";
+  src: url("/src/assets/fonts/SvetlanaC-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
 }
 
 @theme {
-  --font-bulgatti: "Bulgatti";
-  --font-eczar-bold: "Eczar-Bold";
-  --font-svetlanaC-bold: "SvetlanaC-Bold";
+  --font-bulgatti: "Bulgatti", cursive;
+
+  /* DM Sans */
+  --font-dm-sans-light: "DMSansLight", sans-serif;
+  --font-dm-sans-regular: "DMSansRegular", sans-serif;
+  --font-dm-sans-bold: "DMSansBold", sans-serif;
+
+  /* Eczar */
+  --font-eczar-bold: "EczarBold", serif;
+  --font-eczar-regular: "EczarRegular", serif;
+
+  /* Inter */
+  --font-inter-light: "InterLight", sans-serif;
+  --font-inter-regular: "InterRegular", sans-serif;
+  --font-inter-bold: "InterBold", sans-serif;
+
+  /* Space Grotesk */
+  --font-space-grotesk-light: "SpaceGroteskLight", sans-serif;
+  --font-space-grotesk-bold: "SpaceGroteskBold", sans-serif;
+
+  /* SvetlanaC */
+  --font-svetlana: "SvetlanaC", cursive;
+  --font-svetlana-bold: "SvetlanaCBold", cursive;
+
   --color-color1: #0b291e;
   --color-color2: #285a48;
   --color-color3: #408a71;
