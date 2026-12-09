@@ -13,7 +13,7 @@
   <body>
     <main class="w-full min-h-screen overflow-x-hidden bg-color1">
       <header
-        class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-60 flex items-center justify-between pointer-events-none text-color4"
+        class="fixed top-0 left-0 w-full px-5 py-5 h-17.5 z-60 flex items-center justify-between pointer-events-none text-color3"
         id="Header"
       >
         <a href="/" id="Header_Logo">
@@ -23,7 +23,7 @@
         </a>
 
         <button
-          class="w-[50px] h-[50px] bg-color3 rounded-full relative text-white pointer-events-auto"
+          class="w-[50px] h-[50px] bg-color3 rounded-full relative text-color6 pointer-events-auto"
           id="Header_Button"
         >
           <i
@@ -36,8 +36,39 @@
       </header>
       <nav
         id="Navbar"
-        class="w-0 h-0 fixed z-50 bg-color1 rounded-bl-full rounded-tl-4xl"
-      ></nav>
+        class="w-0 h-0 fixed overflow-hidden z-50 bg-color2 shadow-2xl shadow-color5 rouned-bl-full"
+      >
+        <div
+          class="flex flex-col w-full h-full justify-center items-start px-10 translate-x-[5%]"
+        >
+          <div
+            class="flex flex-col gap-3 text-color1 text-6xl font-dm-sans-light"
+            id="NavLinksCenter"
+          >
+            <a id="navLink" href="./about">About</a>
+            <a id="navLink" href="./experinces">Experiences</a>
+            <a id="navLink" href="./conversation">Conservation</a>
+            <a id="navLink" href="./projects">Projects</a>
+          </div>
+
+          <div
+            class="flex flex-col gap-2 mt-10 text-color5 text-lg font-inter-light"
+            id="NavLinksEnd"
+          >
+            <a id="navLink" href="./whyme">Why me?</a>
+            <a id="navLink" href="./stories">Stories</a>
+            <a id="navLink" href="./contactus">Contact Us</a>
+            <a id="navLink" href="./faqs">FAQ's</a>
+          </div>
+
+          <div
+            class="absolute bottom-4 left-1/2 -translate-1/2 w-full text-4xl text-shadow-glow font-space-grotesk-light"
+            id="NavbarText"
+          >
+            Creative Developer & Full Stack Developer
+          </div>
+        </div>
+      </nav>
 
       <section class="w-full h-svh relative cursor-pointer">
         <div
@@ -45,22 +76,22 @@
           id="Hero_Boxes_Container"
         >
           <div
-            class="absolute top-[75%] -translate-y-[75%] flex flex-col justify-center items-center"
+            class="absolute top-[75%] -translate-y-[75%] flex flex-col justify-center pointer-events-none items-center"
           >
             <h1
-              class="text-[130px] font-space-grotesk-bold text-color1 text-shadow-3d"
+              class="text-[130px] font-space-grotesk-bold text-color2 text-shadow-3d"
               id="Hero_Heading"
             >
               <span id="Hero_Heading_Span">BEYOND</span>
               <span id="Hero_Heading_Span">THE</span>
               <span id="Hero_Heading_Span">SCENE</span>
             </h1>
-            <p class="text-xl font-inter-light text-color3 capitalize">
+            <p class="text-xl font-inter-light text-color6 capitalize">
               I craft interactive digital experiences and build meaningful
               applications through code, motion and technology.
             </p>
             <button
-              class="mt-5 font-space-grotesk-bold px-4 py-2 bg-color4 text-color1"
+              class="mt-5 font-space-grotesk-bold px-4 py-2 bg-color2 text-color5"
             >
               Get in Touch
             </button>
@@ -73,9 +104,9 @@
           <canvas class="block" id="Hero_Light"></canvas>
         </div>
       </section>
-      Creative Developer & Full Stack Developer.
+
       <div
-        class="w-max text-center bg-color2 text-color4 py-1.5 px-4 rounded-3xl fixed z-40 bottom-4 right-4 cursor-pointer"
+        class="w-max text-center bg-color2 text-color6 py-2 px-4 rounded-3xl fixed z-40 bottom-4 right-4 cursor-pointer"
         id="Scroll_Button"
       >
         <span class="font-dm-sans-regular text-[15px]">

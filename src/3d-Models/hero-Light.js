@@ -44,8 +44,8 @@ composer.addPass(new RenderPass(scene, camera));
 
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(heroLightContainer.clientWidth, height),
-  1.5, // Strength
-  0.9, // Radius
+  0.9, // Strength
+  1.5, // Radius
   0.199, // Threshold
 );
 composer.addPass(bloomPass);
@@ -55,8 +55,8 @@ const boxMaterial = new THREE.ShaderMaterial({
   fragmentShader: lightFragment,
 
   uniforms: {
-    uGlowColor: { value: new THREE.Color("#408A71") },
-    uIntensity: { value: 1 },
+    uGlowColor: { value: new THREE.Color("#FFB29D") },
+    uIntensity: { value: 0.7 },
   },
 
   transparent: true,
@@ -74,7 +74,7 @@ scene.add(box);
 const geometry = new THREE.PlaneGeometry(0.2, 3);
 
 const material = new THREE.MeshBasicMaterial({
-  color: "#408A71",
+  color: "#FFB29D",
 });
 
 const line = new THREE.Mesh(geometry, material);

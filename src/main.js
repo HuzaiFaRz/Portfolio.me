@@ -6,6 +6,9 @@ const lenis = new Lenis({
 
 lenis.on("scroll");
 
+
+export default lenis;
+
 const scrollButton = document.getElementById("Scroll_Button");
 
 const section = document.querySelector("section");
@@ -63,10 +66,10 @@ const boxHeight = heroBoxesContainer.clientHeight / boxCountY;
 for (let y = 0; y < boxCountY; y++) {
   for (let x = 0; x < boxCountX; x++) {
     const box = document.createElement("div");
-    box.style.backgroundColor = "#000";
+    box.style.backgroundColor = "#351016";
     box.style.width = `${boxWidth}px`;
     box.style.height = `${boxHeight}px`;
-    box.style.border = "1px solid #285a48";
+    box.style.border = "1px solid #FFB29D";
     box.style.flexShrink = "0";
     box.id = "box";
     heroBoxesContainer.appendChild(box);
@@ -78,14 +81,14 @@ const heroBox = document.querySelectorAll("#box");
 heroBox.forEach((elem, ind) => {
   elem.addEventListener("mousemove", () => {
     gsap.to(elem, {
-      backgroundColor: "#408a71",
+      backgroundColor: "#A52E36",
       duration: 0.1,
       ease: "power1.inOut",
     });
   });
   elem.addEventListener("mouseleave", () => {
     gsap.to(elem, {
-      backgroundColor: "#000",
+      backgroundColor: "#351016",
       duration: 0.4,
       delay: 0.4,
       ease: "power1.inOut",

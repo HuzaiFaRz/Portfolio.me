@@ -116,10 +116,12 @@
   --font-svetlana: "SvetlanaC", cursive;
   --font-svetlana-bold: "SvetlanaCBold", cursive;
 
-  --color-color1: #0b291e;
-  --color-color2: #285a48;
-  --color-color3: #408a71;
-  --color-color4: #b0e4cc;
+  --color-color1: #351016;
+  --color-color2: #a52e36;
+  --color-color3: #e25454;
+  --color-color4: #ff806a;
+  --color-color5: #ffb29d;
+  --color-color6: #ffe5de;
 }
 
 input:focus,
@@ -145,17 +147,75 @@ a {
 
 @utility text-shadow-glow {
   text-shadow:
-    0 2px 2px rgba(0, 0, 0, 0.8),
-    0 5px 15px rgba(0, 255, 170, 0.12),
-    0 0 35px rgba(0, 255, 170, 0.08);
+    0 2px 2px #351016,
+    0 5px 15px #e25454,
+    0 0 35px #e25454;
 }
 
 @utility text-shadow-3d {
   text-shadow:
-    1px 1px 0 #285a48,
-    2px 2px 0 #1b4034,
-    3px 3px 0 #102b22,
+    1px 1px 0 #351016,
+    2px 2px 0 #e25454,
+    3px 3px 0 #ffe5de,
     4px 4px 12px rgba(0, 0, 0, 0.8),
     0 0 25px rgba(64, 138, 113, 0.2);
 }
 
+#navLink {
+  position: relative;
+  overflow: hidden;
+}
+
+#NavLinksCenter > #navLink {
+  padding: 4px 8px;
+  border-left: 2px solid var(--color-color1);
+  border-right: 2px solid var(--color-color1);
+}
+
+#NavLinksCenter > #navLink::before {
+  content: "";
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0%;
+  border-bottom: 2px solid var(--color-color1);
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+#NavLinksCenter > #navLink:hover::before {
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  width: 100%;
+}
+
+#NavLinksCenter > #navLink::after {
+  content: "";
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0%;
+  border-top: 2px solid var(--color-color1);
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+#NavLinksCenter > #navLink:hover::after {
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  width: 100%;
+}
+
+#NavLinksEnd > #navLink::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: -100%;
+  bottom: 0%;
+  border-bottom: 1.5px solid var(--color-color5);
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+#NavLinksEnd > #navLink:hover::before {
+  transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  left: 0%;
+}

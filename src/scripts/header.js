@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import lenis from "../main";
 
 const navbar = document.getElementById("Navbar");
 const headerButton = document.getElementById("Header_Button");
@@ -38,33 +39,67 @@ headerButton.addEventListener("mouseleave", () => {
 });
 
 gsap.set(navbar, {
+  width: 0,
+  height: 0,
   top: "0px",
   right: "2px",
 });
 
+const navbarTimeLine = gsap.timeline({ paused: true });
+
+const navLinksCenter = document.getElementById("NavLinksCenter");
+const navLinksEnd = document.getElementById("NavLinksEnd");
+
+navbarTimeLine.to(navbar, {
+  right: "2px",
+  top: "0px",
+  width: "50%",
+  height: "100vh",
+  duration: 0.3,
+  ease: "easeInout",
+});
+
+Array.from(navLinksCenter.children).forEach((e, i) => {
+  navbarTimeLine.from(e, {
+    x: `${100 * i}`,
+    opacity: 0,
+    duration: 0.4,
+    ease: "back.inOut",
+  });
+});
+
+navbarTimeLine.from(navLinksEnd.children, {
+  x: -80,
+  opacity: 0,
+  duration: 0.4,
+  ease: "back.inOut",
+});
+
+navbarTimeLine.from("#NavbarText", {
+  y: 100,
+  opacity: 0,
+  duration: 0.4,
+  ease: "power1.inOut",
+});
+
 headerButton.addEventListener("click", (event) => {
   let isOpen = navbar.classList.toggle("isNavOpen");
-
   if (isOpen) {
     headerButton.children[0].classList.replace(
       "ri-menu-4-line",
       "ri-close-large-line",
     );
+    lenis.stop();
+    navbarTimeLine.play();
+    document.body.style.overflow = "hidden";
   } else {
     headerButton.children[0].classList.replace(
       "ri-close-large-line",
       "ri-menu-4-line",
     );
+    navbarTimeLine.reverse();
+    document.body.style.overflow = "auto";
+    lenis.start();
   }
-
   navButtonAnimaHandler(event);
-
-  gsap.to(navbar, {
-    right: isOpen ? "0" : "2px",
-    top: isOpen ? "0px" : "0px",
-    width: isOpen ? "100%" : "0px",
-    height: isOpen ? "100vh" : "0px",
-    duration: 0.3,
-    ease: "power1.inOut",
-  });
 });
