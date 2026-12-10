@@ -49,6 +49,14 @@ const navbarTimeLine = gsap.timeline({ paused: true });
 
 const navLinksCenter = document.getElementById("NavLinksCenter");
 const navLinksEnd = document.getElementById("NavLinksEnd");
+const navBack = document.getElementById("NavBack");
+
+navbarTimeLine.to(navBack, {
+  zIndex: 48,
+  opacity: 1,
+  ease: "power1.inOut",
+  duration: 0.1,
+});
 
 navbarTimeLine.to(navbar, {
   right: "2px",
@@ -82,7 +90,7 @@ navbarTimeLine.from("#NavbarText", {
   ease: "power1.inOut",
 });
 
-headerButton.addEventListener("click", (event) => {
+const navbar_O_C_Handler = (event) => {
   let isOpen = navbar.classList.toggle("isNavOpen");
   if (isOpen) {
     headerButton.children[0].classList.replace(
@@ -102,4 +110,6 @@ headerButton.addEventListener("click", (event) => {
     lenis.start();
   }
   navButtonAnimaHandler(event);
-});
+};
+
+headerButton.addEventListener("click", navbar_O_C_Handler);
