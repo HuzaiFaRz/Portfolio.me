@@ -14,9 +14,10 @@
     <div
       id="Loading"
       class="fixed w-full h-screen overflow-hidden left-0 top-0 z-100 flex bg-color3"
+      style="background-image: url(public/loadingshutter.png)"
     >
       <span
-        class="text-color2 font-dm-sans-bold text-9xl absolute left-3 bottom-3 z-30"
+        class="text-color2 font-dm-sans-bold text-shadow-3d text-9xl absolute left-1/2 top-1/2 -translate-1/2 z-30"
         id="LoadingProgress"
         >0%</span
       >
@@ -130,13 +131,13 @@
         </div>
       </nav>
 
-      <section class="w-full h-screen relative cursor-pointer">
+      <section class="w-full h-screen relative cursor-pointer" id="Hero">
         <div
-          class="w-full h-screen absolute z-30 flex flex-wrap content-start justify-center pointer-events-auto"
+          class="w-full h-screen absolute z-30 flex flex-wrap content-start justify-center"
           id="Hero_Boxes_Container"
         >
           <div
-            class="absolute top-[75%] -translate-y-[75%] flex flex-col justify-center pointer-events-none items-center"
+            class="absolute top-[75%] translate-y-[-75%] flex flex-col justify-center items-center pointer-events-none"
           >
             <h1
               class="text-[130px] font-space-grotesk-bold text-color2 text-shadow-3d"
@@ -157,6 +158,7 @@
             </button>
           </div>
         </div>
+
         <div
           class="w-full h-full absolute z-30 pointer-events-none mix-blend-screen"
           id="Hero_Light_Container"

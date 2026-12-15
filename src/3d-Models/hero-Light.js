@@ -92,6 +92,20 @@ window.addEventListener("resize", () => {
   camera.updateProjectionMatrix();
 });
 
+const hero = document.getElementById("Hero");
+
+const mousePosition = {
+  x: 0,
+  y: 0,
+};
+
+hero.addEventListener("mousemove", (event) => {
+  mousePosition.x = event.clientX / hero.clientWidth - 0.5;
+  mousePosition.y = event.clientY / hero.clientHeight - 0.5;
+  box.rotation.y = mousePosition.x * 0.8;
+  box.rotation.x = mousePosition.y + 1.1;
+});
+
 function animate() {
   requestAnimationFrame(animate);
 

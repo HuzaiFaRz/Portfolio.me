@@ -1,6 +1,6 @@
 import Lenis from "lenis";
 import gsap from "gsap";
-const lenis = new Lenis({
+let lenis = new Lenis({
   autoRaf: true,
 });
 
@@ -9,49 +9,66 @@ export default lenis;
 const loadingDiv = document.getElementById("Loading");
 const loadingSutoon = document.querySelectorAll("#LoadingSutoon");
 const loadingProgress = document.getElementById("LoadingProgress");
-let progress = -1;
+const hero = document.getElementById("Hero");
 
-window.addEventListener("load", () => {
-  document.body.style.overflow = "hidden";
-  lenis.off("scroll");
-  let progressRunning = setInterval(() => {
-    progress++;
-    if (progress >= 100) { 0 
-      clearInterval(progressRunning);
-    }
+const tl = gsap.timeline({ paused: true });
 
-    if (progress % 10 === 0) {
-      let result;
-
-      if (progress >= 100) {
-        result = Number(String(progress).replace("0", ""));
-      } else {
-        result = Number(String(progress).replaceAll("0", ""));
+const loadingAnimaHandler = () => {
+  return new Promise((resolve) => {
+    let progress = -1;
+    const progressRunning = setInterval(() => {
+      progress++;
+      if (progress === 100) {
+        clearInterval(progressRunning);
+        gsap.to(loadingDiv, {
+          y: "-100%",
+          delay: 1,
+          duration: 0.6,
+          ease: "power1.inOut",
+          onComplete: resolve,
+        });
       }
 
-      gsap.to(loadingSutoon[result], {
-        y: "100%",
-        duration: 0.3,
-        stagger: -0.1,
-        ease: "power1.inOut",
-        onComplete: function () {
-          lenis.start();
-          gsap.to(loadingDiv, {
-            y: "-100%",
-            delay: 3,
-            duration: 0.9,
-          });
-        },
-      });
-    }
+      if (progress === 50) {
+        gsap.to(loadingProgress, {
+          color: "#351016",
+        });
+      }
 
-    if (progress === 100) {
-      document.body.style.overflow = "auto";
-      // lenis.on('scroll')
-    }
+      if (progress % 10 === 0) {
+        let result;
 
-    loadingProgress.innerText = `${progress}%`;
-  }, 20);
+        if (progress >= 100) {
+          result = Number(String(progress).replace("0", ""));
+        } else {
+          result = Number(String(progress).replaceAll("0", ""));
+        }
+
+        gsap.to(loadingSutoon[result], {
+          y: "100%",
+          duration: 0.3,
+          stagger: -1,
+          ease: "power1.inOut",
+        });
+      }
+      loadingProgress.innerText = `${progress}%`;
+    }, 20);
+  });
+};
+
+tl.from(hero, {
+  y: 100,
+  duration: 0.6,
+  ease: "power1.inOut",
+});
+
+window.addEventListener("load", async () => {
+  document.body.style.overflow = "hidden";
+  lenis.stop();
+  await loadingAnimaHandler();
+  tl.play();
+  document.body.style.overflow = "auto";
+  lenis.start();
 });
 
 const scrollButton = document.getElementById("Scroll_Button");
@@ -78,18 +95,18 @@ scrollButton.addEventListener("click", () => {
 });
 
 const heroHeadingSpan = document.querySelectorAll("#Hero_Heading_Span");
-const heroHeading = document.getElementById("Hero_Heading");
 
 const heroHeadingHandler = (isMouseOverInHeading, e) => {
   gsap.to(e, {
-    scale: isMouseOverInHeading ? 1.1 : 1,
-    duration: 0.4,
+    scale: isMouseOverInHeading ? 1.6 : 1,
+    opacity: isMouseOverInHeading ? 0.6 : 1,
+    duration: 0.2,
     ease: "power1.inOut",
   });
 };
 
 heroHeadingSpan.forEach((e, i) => {
-  e.addEventListener("mouseenter", () => {
+  e.addEventListener("mousemove", () => {
     heroHeadingHandler(true, e);
   });
   e.addEventListener("mouseleave", () => {
@@ -97,25 +114,14 @@ heroHeadingSpan.forEach((e, i) => {
   });
 });
 
-// console.log(window.scrollh/)
-
 const heroBoxesContainer = document.getElementById("Hero_Boxes_Container");
 
 const boxSize = 80;
 
-let boxCountX;
-let boxCountY;
-let boxWidth;
-let boxHeight;
-
-const boxesGenerator = () => {
-  boxCountX = Math.ceil(heroBoxesContainer.clientWidth / boxSize);
-  boxCountY = Math.ceil(heroBoxesContainer.clientHeight / boxSize);
-  boxWidth = heroBoxesContainer.clientWidth / boxCountX;
-  boxHeight = heroBoxesContainer.clientHeight / boxCountY;
-};
-
-boxesGenerator();
+let boxCountX = Math.ceil(heroBoxesContainer.clientWidth / boxSize);
+let boxCountY = Math.ceil(heroBoxesContainer.clientHeight / boxSize);
+let boxWidth = heroBoxesContainer.clientWidth / boxCountX;
+let boxHeight = heroBoxesContainer.clientHeight / boxCountY;
 
 window.addEventListener("resize", () => {
   location.reload();
@@ -137,16 +143,19 @@ for (let y = 0; y < boxCountY; y++) {
 const heroBox = document.querySelectorAll("#box");
 const difference = heroBox.length - 1;
 
-for (let index = 0; index < 6; index++) {
-  setInterval(() => {
-    let num = Math.round(difference * Math.random()) + 0;
-    gsap.from(heroBox[num], {
-      backgroundColor: "#A52E36",
-      duration: 0.5,
-      ease: "power1.inOut",
-    });
-  }, 500);
-}
+setInterval(() => {
+  let num = Math.round(difference * Math.random()) + 0;
+  gsap.from(heroBox[num], {
+    backgroundColor: "#A52E36",
+    duration: 0.5,
+    ease: "power1.inOut",
+    onComplete: function () {
+      gsap.set(heroBox[num], {
+        backgroundColor: "#351016",
+      });
+    },
+  });
+}, 500);
 
 heroBox.forEach((elem, ind) => {
   elem.addEventListener("mousemove", () => {
