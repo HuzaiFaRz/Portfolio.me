@@ -151,6 +151,7 @@ a {
 #Hero_Heading_Span {
   pointer-events: all;
   z-index: 0;
+  display: inline-block;
 }
 
 @utility text-shadow-glow {

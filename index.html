@@ -90,7 +90,7 @@
         </button>
       </header>
       <div
-        class="w-full h-screen fixed top-0 left-0 bg-color4/20 backdrop-blur-lg z-0 opacity-0"
+        class="w-full h-screen fixed top-0 left-0 bg-black/80 z-50"
         id="NavBack"
       ></div>
       <nav
@@ -133,34 +133,36 @@
 
       <section class="w-full h-screen relative cursor-pointer" id="Hero">
         <div
-          class="w-full h-screen absolute z-30 flex flex-wrap content-start justify-center"
+          class="w-full h-full absolute z-30 flex flex-wrap content-start"
           id="Hero_Boxes_Container"
+        ></div>
+        <div
+          class="w-full absolute bottom-[13%] z-30 flex flex-col justify-center items-center pointer-events-all"
         >
           <div
-            class="absolute top-[75%] translate-y-[-75%] flex flex-col justify-center items-center pointer-events-none"
+            class="text-[130px] font-space-grotesk-bold text-color2 text-shadow-3d"
+            id="Hero_Heading"
           >
-            <h1
-              class="text-[130px] font-space-grotesk-bold text-color2 text-shadow-3d"
-              id="Hero_Heading"
-            >
-              <span id="Hero_Heading_Span">BEYOND</span>
-              <span id="Hero_Heading_Span">THE</span>
-              <span id="Hero_Heading_Span">SCENE</span>
-            </h1>
-            <p class="text-xl font-inter-light text-color6 capitalize">
-              I craft interactive digital experiences and build meaningful
-              applications through code, motion and technology.
-            </p>
-            <button
-              class="mt-5 font-space-grotesk-bold px-4 py-2 bg-color2 text-color5"
-            >
-              Get in Touch
-            </button>
+            <span class="Hero_Heading_Span">BEYOND</span>
+            <span class="Hero_Heading_Span">THE</span>
+            <span class="Hero_Heading_Span">SCENE</span>
           </div>
+          <p
+            class="text-xl font-inter-light text-color6 capitalize"
+            id="Hero_Para"
+          >
+            I craft interactive digital experiences and build meaningful
+            applications through code, motion and technology.
+          </p>
+          <button
+            class="mt-5 font-space-grotesk-bold px-4 py-2 bg-color2 text-color5"
+            id="Hero_Button"
+          >
+            Get in Touch
+          </button>
         </div>
-
         <div
-          class="w-full h-full absolute z-30 pointer-events-none mix-blend-screen"
+          class="w-full h-full absolute overflow-hidden bg-transparent z-30 pointer-events-none mix-blend-screen"
           id="Hero_Light_Container"
         >
           <canvas class="block" id="Hero_Light"></canvas>

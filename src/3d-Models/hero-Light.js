@@ -1,5 +1,7 @@
 import * as THREE from "three";
 
+import gsap from "gsap";
+
 import lightFragment from "../glsl/lightFragment.glsl";
 import lightVertex from "../glsl/lightVertex.glsl";
 
@@ -44,21 +46,20 @@ composer.addPass(new RenderPass(scene, camera));
 
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(heroLightContainer.clientWidth, height),
-  0.9, // Strength
-  1.5, // Radius
-  0.199, // Threshold
+  0, // Strength
+  0, // Radius
+  0, // Threshold
 );
+
 composer.addPass(bloomPass);
 const boxGeometry = new THREE.BoxGeometry(5, 2, 0.5);
 const boxMaterial = new THREE.ShaderMaterial({
   vertexShader: lightVertex,
   fragmentShader: lightFragment,
-
   uniforms: {
     uGlowColor: { value: new THREE.Color("#FFB29D") },
-    uIntensity: { value: 0.7 },
+    uIntensity: { value: 2 },
   },
-
   transparent: true,
   depthWrite: false,
   toneMapped: false,
@@ -67,8 +68,6 @@ const boxMaterial = new THREE.ShaderMaterial({
 const box = new THREE.Mesh(boxGeometry, boxMaterial);
 
 box.rotation.set(1.1, 0, 0);
-box.position.set(0, 1.5, 0);
-
 scene.add(box);
 
 const geometry = new THREE.PlaneGeometry(0.2, 3);
@@ -79,7 +78,11 @@ const material = new THREE.MeshBasicMaterial({
 
 const line = new THREE.Mesh(geometry, material);
 
-line.position.set(0, 3, 0);
+gsap.set([box.position, line.position], {
+  y: 15,
+  duration: 2,
+  ease: "power3.out",
+});
 
 scene.add(line);
 
@@ -99,17 +102,68 @@ const mousePosition = {
   y: 0,
 };
 
+let isLoadingDone = false;
+
 hero.addEventListener("mousemove", (event) => {
+  if (!isLoadingDone) return;
   mousePosition.x = event.clientX / hero.clientWidth - 0.5;
   mousePosition.y = event.clientY / hero.clientHeight - 0.5;
-  box.rotation.y = mousePosition.x * 0.8;
-  box.rotation.x = mousePosition.y + 1.1;
+  gsap.to(box.rotation, {
+    y: mousePosition.x * 0.6,
+    x: mousePosition.y + 1.1,
+    duration: 0.8,
+    ease: "power1.out",
+  });
+  gsap.to([box.position, line.position], {
+    x: mousePosition.x * 5,
+    duration: 0.8,
+    ease: "power1.out",
+  });
 });
+
+const navBack = document.getElementById("NavBack");
+
+gsap.to(heroLightCanvas, {
+  y: 2,
+  duration: 0.9,
+  repeat: -1,
+  yoyo: true,
+  ease: "power1.out",
+});
+
+const lightAnimaHandler = () => {
+  return new Promise((resolve) => {
+    gsap.to(box.position, {
+      y: 1.5,
+      duration: 2,
+      ease: "power3.out",
+    });
+    gsap.to(line.position, {
+      y: 3,
+      duration: 2,
+      ease: "power3.out",
+      onComplete: function () {
+        bloomPass.strength = 0.9;
+        bloomPass.radius = 1.5;
+        bloomPass.threshold = 0.199;
+        boxMaterial.uniforms.uIntensity.value = 0.7;
+        isLoadingDone = true;
+        gsap.to(navBack, {
+          backgroundColor: "rgb(255, 128, 106, 0.1)",
+          opacity: 0,
+          zIndex: 0,
+          duration: 0.2,
+          onComplete: resolve,
+        });
+      },
+    });
+  });
+};
 
 function animate() {
   requestAnimationFrame(animate);
-
   composer.render();
 }
 
 animate();
+export default lightAnimaHandler;

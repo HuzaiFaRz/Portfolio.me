@@ -90,22 +90,24 @@ navbarTimeLine.from("#NavbarText", {
   ease: "power1.inOut",
 });
 
-const navbar_O_C_Handler = (event) => {
+const navbar_O_C_Handler = async(event) => {
   let isOpen = navbar.classList.toggle("isNavOpen");
   if (isOpen) {
     headerButton.children[0].classList.replace(
       "ri-menu-4-line",
       "ri-close-large-line",
     );
-    lenis.stop();
-    navbarTimeLine.play();
+   await lenis.stop();
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    navbarTimeLine.play();
   } else {
     headerButton.children[0].classList.replace(
       "ri-close-large-line",
       "ri-menu-4-line",
     );
-    navbarTimeLine.reverse();
+    await navbarTimeLine.reverse();
+    document.documentElement.style.overflow = "auto";
     document.body.style.overflow = "auto";
     lenis.start();
   }
